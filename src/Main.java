@@ -9,7 +9,7 @@ public class Main {
         System.out.println("Task 1");
         int total = 0, salary = 15_000, i = 0;
         while (total < 2_459_000) {
-            total = total + salary;
+            total += salary;
             i++;
             System.out.println("Месяц " + i + ", сумма накоплений равна " + total + " рублей");
         }
@@ -44,7 +44,7 @@ public class Main {
         System.out.println("Task 3");
         int population = 12_000_000, birth = 17, death = 8;
         for (int j = 0; j < 10; j++) {
-            population = population + population * 17 / 1000 - population * 8 / 1000;
+            population += population * 17 / 1000 - population * 8 / 1000;
             System.out.println("Год " + (j + 1) + ", численность населения составляет " + population);
         }
         System.out.println();
@@ -56,12 +56,12 @@ public class Main {
         рублей при условии, что процент банка от накоплений не меняется, а всегда равен 7%.
         Выведите в консоль результат программы с указанием суммы накоплений по каждому месяцу.*/
         System.out.println("Task 4");
-        int sum = 15000, percent = 7;
+        double sum = 15000.0, percent = 0.07;
         i = 0;
         while (sum < 12_000_000) {
-            sum = sum + sum * 7 / 100;
+            sum += sum * percent;
             i++;
-            System.out.println("Месяц " + i + ", сумма накоплений равна " + sum + " рублей");
+            System.out.println("Месяц " + i + ", сумма накоплений равна " + String.format("%.2f", sum) + " рублей");
         }
         System.out.println();
 
@@ -69,14 +69,14 @@ public class Main {
         Видоизмените программу таким образом, чтобы в консоль выводились не все месяцы подряд, а только каждый шестой.
         Должны быть видны накопления за 6-й, 12-й, 18-й, 24-й и следующие месяцы.*/
         System.out.println("Task 5");
-        sum = 15000;
-        percent = 7;
+        sum = 15000.0;
+        percent = 0.07;
         i = 0;
         while (sum < 12_000_000) {
-            sum = sum + sum * 7 / 100;
+            sum += sum * percent;
             i++;
             if (i % 6 == 0)
-                System.out.println("Месяц " + i + ", сумма накоплений равна " + sum + " рублей");
+                System.out.println("Месяц " + i + ", сумма накоплений равна " + String.format("%.2f", sum) + " рублей");
         }
         System.out.println();
 
@@ -86,14 +86,14 @@ public class Main {
         Исходная сумма всё та же — 15 тысяч рублей, проценты банка — 7% ежемесячно.
         Напишите программу, которая будет выводить сумму накоплений за каждые полгода в течение 9 лет.*/
         System.out.println("Task 6");
-        sum = 15000;
-        percent = 7;
+        sum = 15000.0;
+        percent = 0.07;
         i = 0;
         while (i < (9 * 12)) {
-            sum = sum + sum * 7 / 100;
+            sum += sum * percent;
             i++;
             if (i % 6 == 0)
-                System.out.println("Месяц " + i + ", сумма накоплений равна " + sum + " рублей");
+                System.out.println("Месяц " + i + ", сумма накоплений равна " + String.format("%.2f", sum) + " рублей");
         }
         System.out.println();
 
