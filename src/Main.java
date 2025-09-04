@@ -11,8 +11,8 @@ public class Main {
         while (total < 2_459_000) {
             total = total + salary;
             i++;
+            System.out.println("Месяц " + i + ", сумма накоплений равна " + total + " рублей");
         }
-        System.out.println("Месяц " + i + ", сумма накоплений равна " + total + " рублей");
         System.out.println();
 
         /*Задача 2
@@ -129,12 +129,12 @@ public class Main {
         1975
         2054*/
         System.out.println("Task 8");
-        int year = 2025, start = year - 200, end = year + 100;
+        int year = 2025, start = year - 200, end = year + 100, cycle = 79;
         i = 0;
         while (i < end) {
             if (i > start)
                 System.out.println(i);
-            i = i + 79;
+            i = i + cycle;
         }
     }
 }
