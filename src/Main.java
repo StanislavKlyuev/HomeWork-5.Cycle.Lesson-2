@@ -7,11 +7,12 @@ public class Main {
         Результат программы должен быть выведен в консоль с тем количеством месяцев, которое необходимо для накопления данной суммы.
         Формат сообщения: «Месяц …, сумма накоплений равна … рублей» .*/
         System.out.println("Task 1");
-        int total = 0, salary = 15_000, i = 0;
+        double total = 0, percent = 0.12;
+        int salary = 15_000, i = 0;
         while (total < 2_459_000) {
-            total += salary;
+            total += total * percent / 12 + salary;
             i++;
-            System.out.println("Месяц " + i + ", сумма накоплений равна " + total + " рублей");
+            System.out.println("Месяц " + i + ", сумма накоплений равна " + String.format("%.2f", total) + " рублей");
         }
         System.out.println();
 
@@ -56,7 +57,8 @@ public class Main {
         рублей при условии, что процент банка от накоплений не меняется, а всегда равен 7%.
         Выведите в консоль результат программы с указанием суммы накоплений по каждому месяцу.*/
         System.out.println("Task 4");
-        double sum = 15000.0, percent = 0.07;
+        double sum = 15000.0;
+        percent = 0.07;
         i = 0;
         while (sum < 12_000_000) {
             sum += sum * percent;
